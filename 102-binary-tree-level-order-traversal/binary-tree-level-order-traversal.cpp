@@ -11,25 +11,36 @@
  */
 class Solution {
 public:
-    void dfs(TreeNode* node, int level, std::vector<std::vector<int>>& result) {
-        if (!node) {
-            return;
-        }
-
-        if (level == result.size()) {
-            result.push_back({});
-        }
-
-        result[level].push_back(node->val);
-
-        dfs(node->left, level + 1, result);
-        dfs(node->right, level + 1, result);
-    }
-
     vector<vector<int>> levelOrder(TreeNode* root) {
         std::vector<std::vector<int>> result;
 
-        dfs(root, 0, result);
+        if (!root) {
+            return result;
+        }        
+
+        std::queue<TreeNode*> queue;
+        queue.push(root);
+
+        while (!queue.empty()) {
+            int size = queue.size();
+            std::vector<int> level;
+
+            for (int i = 0; i < size; ++i) {
+                TreeNode* current = queue.front();
+                queue.pop();
+
+                level.push_back(current->val);
+
+                if (current->left) {
+                    queue.push(current->left);
+                }
+                if (current->right) {
+                    queue.push(current->right);
+                }
+            }
+
+            result.push_back(level);
+        }
 
         return result;
     }
